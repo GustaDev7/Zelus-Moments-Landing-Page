@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zelus Moments</title>
+<meta name="description" content="Fotografia premium, vídeos emocionais e experiências visuais sofisticadas.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'serif']
+      },
+      colors: {
+        lux: '#f8f8f6',
+        darkx: '#0a0a0a',
+        gold: '#c8a96b',
+        grayx: '#7c7c7c'
+      }
+    }
+  }
+}
+</script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+.blur-nav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  /* Animação de sublinhado elegante nos links */
+  .nav-link-custom {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  .nav-link-custom::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: #000; /* Ou sua cor gold */
+    transition: width 0.3s ease;
+  }
+  .nav-link-custom:hover::after {
+    width: 100%;
+  }
+
+  /* Ajuste para o menu mobile abrir suavemente */
+  #mobileMenu.active {
+    display: block;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+.hero-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+  }
+  .hero-title {
+    text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .stat-card {
+    transition: transform 0.4s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: 1s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BUG FIX 1: zoom aplicado ao container, não à imagem diretamente em hover */
+.zoom {
+  transition: transform 1.4s ease;
+}
+.zoom:hover {
+  transform: scale(1.05);
+}
+
+.btn-main { transition: .35s ease; }
+.btn-main:hover { transform: translateY(-3px); }
+
+.cursor {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* BUG FIX 2: card-hover estava referenciado no HTML mas nunca definido */
+.card-hover {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.10);
+}
+
+/* BUG FIX 3: faq-content precisa de overflow:hidden e max-height:0 para o accordion funcionar */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding-top .4s ease;
+  padding-top: 0;
+}
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 52px !important; line-height: 1.02; }
+  .section-title { font-size: 42px !important; line-height: 1.1; }
+}
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader" class="fixed top-0 left-0 w-full z-50 border-b border-gray-100 blur-nav transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between transition-all duration-300" id="headerContainer">
+
+    <a href="#" class="flex flex-col group">
+      <h1 class="serif text-2xl tracking-[0.45em] leading-none transition-transform duration-300 group-hover:scale-105">ZELUS</h1>
+      <p class="text-[9px] tracking-[0.55em] text-gray-400 uppercase mt-1.5">Moments</p>
+    </a>
+
+    <nav class="hidden lg:flex gap-10 text-[11px] uppercase tracking-[0.2em] font-semibold">
+      <a href="#portfolio" class="nav-link-custom text-gray-800">Portfólio</a>
+      <a href="#servicos" class="nav-link-custom text-gray-800">Serviços</a>
+      <a href="#pacotes" class="nav-link-custom text-gray-800">Pacotes</a>
+      <a href="#faq" class="nav-link-custom text-gray-800">FAQ</a>
+      <a href="#contato" class="nav-link-custom text-gray-800">Contato</a>
+    </nav>
+
+    <a href="#contato"
+      class="hidden lg:block border border-black px-7 py-3 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-black hover:text-white duration-500 ease-in-out">
+      Solicitar Proposta
+    </a>
+
+    <button onclick="toggleMenu()" class="lg:hidden flex flex-col gap-1.5 focus:outline-none" aria-label="Abrir menu">
+      <span class="w-6 h-[1px] bg-black"></span>
+      <span class="w-4 h-[1px] bg-black self-end"></span>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white/95 px-8 py-10 shadow-xl">
+    <nav class="flex flex-col gap-6 text-sm uppercase tracking-[0.3em] font-medium text-center italic">
+      <a href="#portfolio" onclick="toggleMenu()" class="hover:text-gray-400 transition-colors">Portfólio</a>
+      <a href="#servicos" onclick="toggleMenu()" class="hover:text-gray-400 transition-colors">Serviços</a>
+      <a href="#pacotes" onclick="toggleMenu()" class="hover:text-gray-400 transition-colors">Pacotes</a>
+      <a href="#faq" onclick="toggleMenu()" class="hover:text-gray-400 transition-colors">FAQ</a>
+      <a href="#contato" onclick="toggleMenu()" class="mt-4 bg-black text-white py-4 not-italic">Solicitar Proposta</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+    menu.classList.toggle('active');
+  }
+
+  // Efeito de Diminuir o Header ao Rolar (Scroll)
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('mainHeader');
+    const container = document.getElementById('headerContainer');
+    
+    if (window.scrollY > 50) {
+      container.classList.remove('py-5');
+      container.classList.add('py-3');
+      header.classList.add('shadow-sm');
+    } else {
+      container.classList.remove('py-3');
+      container.classList.add('py-5');
+      header.classList.remove('shadow-sm');
+    }
+  });
+</script>
+
+<section class="relative min-h-screen bg-[#050505] flex flex-col justify-center overflow-hidden pt-24 pb-16">
+
+  <div class="absolute inset-0 bg-gradient-to-br from-[#0b0b0b] via-[#050505] to-black"></div>
+  
+  <div class="absolute top-[-10%] left-[-10%] w-[520px] h-[520px] bg-[#c5a47e]/10 blur-[160px] rounded-full"></div>
+
+  <div class="absolute bottom-[-15%] right-[-10%] w-[450px] h-[450px] bg-white/5 blur-[150px] rounded-full"></div>
+
+  <div class="absolute inset-0 opacity-[0.025] mix-blend-screen bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')]"></div>
+  <div class="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:70px_70px]"></div>
+
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.78)_100%)]"></div>
+
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c5a47e]/40 to-transparent"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-[1.2fr,0.8fr] gap-16 items-center pt-24">
+
+    <div class="z-10 order-1 lg:order-1 fade-in-left">
+      <div class="flex items-center gap-4 mb-8 group">
+        <span class="w-12 h-px bg-[#c5a47e]/40 transition-all group-hover:w-16"></span>
+        <p class="text-[#c5a47e] uppercase tracking-[0.5em] text-[10px] font-semibold">
+          Estúdio de Narrativas Visuais
+        </p>
+      </div>
+
+      <h2 class="serif text-white text-5xl md:text-[5.5rem] leading-[0.95] mb-10 tracking-tight italic">
+        <span class="not-italic">Sua história,</span><br>
+        contada de um jeito<br>
+        que ninguém <span class="text-white/95 font-light">esquece.</span>
+      </h2>
+
+      <p class="text-white/60 text-lg leading-relaxed max-w-lg mb-14 font-light tracking-wide">
+        Elevamos momentos reais a legados visuais atemporais. Criamos filmes e histórias verticais para marcas e almas que buscam o extraordinário.
+      </p>
+
+      <div class="flex gap-6 flex-wrap">
+        <a href="#contato"
+          class="px-10 py-5 bg-white text-black uppercase tracking-[0.28em] text-[11px] font-bold hover:bg-[#c5a47e] transition-all duration-500 shadow-xl">
+          Solicitar Projeto
+        </a>
+        <a href="#portfolio"
+          class="px-10 py-5 border border-white/15 text-white uppercase tracking-[0.28em] text-[11px] font-bold hover:border-[#c5a47e] hover:text-[#c5a47e] transition-all duration-500">
+          Ver Trabalhos
+        </a>
+      </div>
+    </div>
+
+    <div class="relative order-2 lg:order-2 flex justify-center lg:justify-end fade-in-right">
+      <div class="relative p-6 lg:p-10 border border-white/5 bg-[#111111]/80 backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+
+        <div class="absolute top-4 left-4 text-white/20 text-[8px] font-mono tracking-widest">[REC] 4K RAW</div>
+        <div class="absolute bottom-4 right-4 text-white/20 text-[8px] font-mono">00:12:45:15</div>
+
+        <div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-white/20"></div>
+        <div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-white/20"></div>
+
+        <div class="relative w-[280px] h-[380px] md:w-[420px] md:h-[550px] bg-black overflow-hidden group border border-white/5">
+          <img src="hero2.png" alt="Zelus Equipment Kit"
+            class="w-full h-full object-cover opacity-85 group-hover:scale-110 group-hover:opacity-50 transition-all duration-[2s] ease-out">
+          
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+             <div class="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <div class="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
+             </div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-6 -left-6 lg:-bottom-10 lg:-left-10 bg-[#0a0a0a] border border-white/10 p-5 lg:p-7 shadow-[-20px_20px_50px_rgba(0,0,0,0.5)]">
+          <h4 class="serif text-3xl lg:text-5xl text-white leading-none italic">+120</h4>
+          <p class="text-[8px] lg:text-[9px] uppercase tracking-[0.3em] text-gray-500 mt-2 font-medium">
+            Casos de Sucesso
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(35px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .fade-in-left { animation: fadeInLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  .fade-in-right { animation: fadeInRight 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: 0.3s; opacity: 0; }
+</style>
+
+
+<section class="py-20 bg-[#fafafa] border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-4 divide-x-0 md:divide-x divide-gray-200">
+      
+      <div class="stat-card flex flex-col items-center md:items-start md:pl-8">
+        <span class="text-xs uppercase tracking-[0.4em] text-gray-400 mb-2">Experiência</span>
+        <h4 class="serif text-5xl text-black leading-none">8<span class="text-xl ml-1 font-sans">Anos</span></h4>
+        <p class="text-[9px] tracking-[0.2em] text-gray-500 mt-4 uppercase">No mercado de luxo</p>
+      </div>
+
+      <div class="stat-card flex flex-col items-center md:items-start md:pl-8">
+        <span class="text-xs uppercase tracking-[0.4em] text-gray-400 mb-2">Entregas</span>
+        <h4 class="serif text-5xl text-black leading-none">+120</h4>
+        <p class="text-[9px] tracking-[0.2em] text-gray-500 mt-4 uppercase">Projetos Atemporais</p>
+      </div>
+
+      <div class="stat-card flex flex-col items-center md:items-start md:pl-8">
+        <span class="text-xs uppercase tracking-[0.4em] text-gray-400 mb-2">Feedback</span>
+        <h4 class="serif text-5xl text-black leading-none">98<span class="text-xl ml-1 font-sans">%</span></h4>
+        <p class="text-[9px] tracking-[0.2em] text-gray-500 mt-4 uppercase">Índice de Satisfação</p>
+      </div>
+
+      <div class="stat-card flex flex-col items-center md:items-start md:pl-8">
+        <span class="text-xs uppercase tracking-[0.4em] text-gray-400 mb-2">Suporte</span>
+        <h4 class="serif text-5xl text-black leading-none">24<span class="text-xl ml-1 font-sans">h</span></h4>
+        <p class="text-[9px] tracking-[0.2em] text-gray-500 mt-4 uppercase">Resposta em Tempo Real</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Pequena animação de entrada ao carregar
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('heroBadge').classList.remove('opacity-0', 'translate-y-4');
+  });
+</script>
+
+<section id="portfolio" class="py-32 bg-[#0a0a0a] text-white">
+  <div class="max-w-7xl mx-auto px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 fade-up">
+      <div class="max-w-2xl">
+        <p class="uppercase text-[10px] tracking-[0.6em] text-[#c5a47e] mb-6 font-bold">Galeria Curada</p>
+        <h3 class="serif text-6xl md:text-7xl leading-[0.9] tracking-tighter">Projetos que<br><span class="italic opacity-80 font-light">marcam histórias</span></h3>
+      </div>
+      <p class="max-w-xs text-gray-500 text-sm leading-relaxed font-light tracking-wide border-l border-white/10 pl-6">
+        Uma seleção de narrativas visuais onde a técnica encontra a alma. Imagens capturadas para serem eternas.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-8 mb-16 pb-4 border-b border-white/5 fade-up">
+      <button onclick="filterItems('all', this)" class="filter-btn text-[10px] uppercase tracking-[0.3em] font-bold text-white border-b-2 border-[#c5a47e] pb-2 transition-all">Todos</button>
+      <button onclick="filterItems('casamento', this)" class="filter-btn text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500 hover:text-white pb-2 transition-all">Casamentos</button>
+      <button onclick="filterItems('marca', this)" class="filter-btn text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500 hover:text-white pb-2 transition-all">Marcas</button>
+      <button onclick="filterItems('video', this)" class="filter-btn text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500 hover:text-white pb-2 transition-all">Filmes</button>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-y-20 gap-x-12" id="portfolioGrid">
+
+      <div class="portfolio-item casamento group cursor-pointer fade-up">
+        <div class="relative overflow-hidden aspect-[3/4] mb-6">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80" 
+               class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-in-out">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700"></div>
+        </div>
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="serif text-2xl italic mb-1">Wedding Experience</h4>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-medium">Toscana, Itália</p>
+          </div>
+          <span class="text-[#c5a47e] opacity-0 group-hover:opacity-100 transition-opacity duration-500">→</span>
+        </div>
+      </div>
+
+      <div class="portfolio-item marca group cursor-pointer fade-up" style="transition-delay: 0.1s;">
+        <div class="relative overflow-hidden aspect-[3/4] mb-6 lg:translate-y-12 transition-transform duration-700">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" 
+               class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-in-out">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700"></div>
+        </div>
+        <div class="flex justify-between items-start lg:translate-y-12">
+          <div>
+            <h4 class="serif text-2xl italic mb-1">Luxury Campaign</h4>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-medium">Editorial de Moda</p>
+          </div>
+          <span class="text-[#c5a47e] opacity-0 group-hover:opacity-100 transition-opacity duration-500">→</span>
+        </div>
+      </div>
+
+      <div class="portfolio-item video group cursor-pointer fade-up" style="transition-delay: 0.2s;">
+        <div class="relative overflow-hidden aspect-[3/4] mb-6">
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80" 
+               class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-in-out">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700 flex items-center justify-center">
+             <div class="w-12 h-12 border border-white/30 rounded-full flex items-center justify-center group-hover:scale-125 transition-all">
+                <div class="w-0 h-0 border-t-[5px] border-t-transparent border-l-[8px] border-l-white border-b-[5px] border-b-transparent ml-1"></div>
+             </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="serif text-2xl italic mb-1">Film Story</h4>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-medium">Cinematografia</p>
+          </div>
+          <span class="text-[#c5a47e] opacity-0 group-hover:opacity-100 transition-opacity duration-500">→</span>
+        </div>
+      </div>
+
+      </div>
+  </div>
+</section>
+
+<style>
+  /* Efeito de transição de filtros */
+  .portfolio-item.hidden {
+    display: none;
+    opacity: 0;
+  }
+</style>
+
+<script>
+  function filterItems(category, btn) {
+    // Atualizar botões
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('text-white', 'border-[#c5a47e]');
+      b.classList.add('text-gray-500');
+    });
+    btn.classList.add('text-white', 'border-[#c5a47e]');
+    btn.classList.remove('text-gray-500');
+
+    // Filtrar Grid
+    const items = document.querySelectorAll('.portfolio-item');
+    items.forEach(item => {
+      if (category === 'all' || item.classList.contains(category)) {
+        item.style.display = 'block';
+        setTimeout(() => item.style.opacity = '1', 10);
+      } else {
+        item.style.opacity = '0';
+        setTimeout(() => item.style.display = 'none', 300);
+      }
+    });
+  }
+</script>
+
+<section id="servicos" class="py-32 bg-[#0a0a0a] text-white">
+  <div class="max-w-7xl mx-auto px-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-32 items-end">
+      <div class="fade-up">
+        <div class="flex items-center gap-4 mb-6">
+           <span class="w-12 h-[1px] bg-[#c5a47e]"></span>
+           <p class="uppercase text-[10px] tracking-[0.6em] text-[#c5a47e] font-bold">Expertise</p>
+        </div>
+        <h3 class="serif text-7xl md:text-8xl leading-[0.9] tracking-tighter">
+          Nossa Arte,<br><span class="italic text-white/90">Seu Legado.</span>
+        </h3>
+      </div>
+      <div class="fade-up">
+        <p class="max-w-md ml-auto text-gray-300 text-base leading-relaxed font-light tracking-wide border-l-2 border-[#c5a47e] pl-8">
+          Criamos narrativas que não apenas ocupam espaço, mas que <span class="text-white font-medium">definem momentos</span>. Do storymaking instantâneo ao cinema autoral.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
+      
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">01</div>
+        
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Filmes Autoriais</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Documentação cinematográfica de casamentos e eventos de luxo com olhar documental e estética de cinema.
+        </p>
+        
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">02</div>
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Storymaker Elite</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Conteúdo vertical estratégico para marcas exigentes, entregue com agilidade e qualidade técnica superior.
+        </p>
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">03</div>
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Direção de Arte</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Consultoria de imagem e planejamento estético para produções que visam o posicionamento de alto padrão.
+        </p>
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">04</div>
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Campanhas Fashion</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Vídeos conceituais para marcas de moda e lifestyle, focados em desejo, estética e movimento.
+        </p>
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">05</div>
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Documentário Privado</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Narrativas profundas e pessoais para famílias e personalidades que desejam registrar sua história.
+        </p>
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+      <div class="group relative bg-[#0a0a0a] p-12 transition-all duration-700 hover:bg-[#111]">
+        <div class="serif text-6xl mb-12 text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent group-hover:from-[#c5a47e] transition-all duration-700">06</div>
+        <h4 class="serif text-3xl mb-6 italic tracking-tight group-hover:text-[#c5a47e] transition-colors">Finalização Pro</h4>
+        <p class="text-gray-400 text-sm leading-8 font-light mb-8 group-hover:text-gray-200 transition-colors">
+          Color grading avançado e sound design que transformam imagens brutas em cinema de alto impacto.
+        </p>
+        <div class="w-full h-px bg-white/5 relative overflow-hidden">
+           <div class="absolute inset-0 bg-[#c5a47e] -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="pacotes" class="py-40 bg-[#0a0a0a] text-white">
+  <div class="max-w-7xl mx-auto px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-10">
+      <div class="fade-up">
+        <p class="uppercase text-[10px] tracking-[0.6em] text-[#c5a47e] mb-6 font-bold">Investimento</p>
+        <h3 class="serif text-7xl md:text-8xl leading-[0.9] tracking-tighter">Escolha sua<br><span class="italic opacity-80">narrativa.</span></h3>
+      </div>
+      <p class="max-w-xs text-gray-500 text-sm leading-relaxed font-light tracking-wide border-l border-white/10 pl-6 fade-up">
+        Planos desenhados para marcas e eventos que exigem relevância visual imediata e memórias cinematográficas.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-12 items-center">
+
+      <div class="relative p-12 border border-white/5 bg-[#0d0d0d] hover:border-[#c5a47e]/30 transition-all duration-700 group fade-up">
+        <span class="text-[9px] uppercase tracking-[0.4em] text-gray-500 mb-10 block font-bold">01 — Instant</span>
+        <h4 class="serif text-5xl mb-4 italic text-white">R$ 1.890</h4>
+        <p class="text-[10px] text-gray-600 uppercase tracking-widest mb-10">Foco em Redes Sociais</p>
+        
+        <ul class="space-y-6 text-sm text-gray-400 font-light mb-12 border-t border-white/5 pt-10">
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> 4h de Cobertura Storymaker</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Edição de Reels/Shorts na hora</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Captação Vertical de alto impacto</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Entrega de arquivos brutos curados</li>
+        </ul>
+
+        <a href="#contato" class="block text-center text-[10px] uppercase tracking-[0.3em] font-bold border border-white/10 py-5 group-hover:bg-white group-hover:text-black transition-all duration-500">
+          Reservar Agenda
+        </a>
+      </div>
+
+      <div class="relative p-14 border border-[#c5a47e]/50 bg-[#111] shadow-[0_30px_100px_rgba(0,0,0,0.8)] z-10 fade-up" style="animation-delay: 0.2s;">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#c5a47e] text-black text-[9px] uppercase tracking-[0.4em] px-6 py-2 font-black">
+          Most Popular
+        </div>
+
+        <span class="text-[9px] uppercase tracking-[0.4em] text-[#c5a47e] mb-10 block font-bold">02 — Cinematic</span>
+        <h4 class="serif text-6xl mb-4 italic text-white">R$ 3.490</h4>
+        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-10">Filme + Social Media</p>
+        
+        <ul class="space-y-6 text-base text-gray-200 font-light mb-12 border-t border-white/10 pt-10">
+          <li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-[#c5a47e]"></span> 8h de Cobertura Híbrida</li>
+          <li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-[#c5a47e]"></span> 1 Filme Highlight (Até 3 min)</li>
+          <li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-[#c5a47e]"></span> 3 Vídeos Verticais Editados</li>
+          <li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-[#c5a47e]"></span> Color Grading Cinematográfico</li>
+          <li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-[#c5a47e]"></span> Sound Design Personalizado</li>
+        </ul>
+
+        <a href="#contato" class="block text-center text-[10px] uppercase tracking-[0.4em] font-bold bg-white text-black py-6 hover:bg-[#c5a47e] transition-all duration-500">
+          Garantir Produção
+        </a>
+      </div>
+
+      <div class="relative p-12 border border-white/5 bg-[#0d0d0d] hover:border-[#c5a47e]/30 transition-all duration-700 group fade-up" style="animation-delay: 0.4s;">
+        <span class="text-[9px] uppercase tracking-[0.4em] text-gray-500 mb-10 block font-bold">03 — Signature</span>
+        <h4 class="serif text-5xl mb-4 italic text-white">Custom</h4>
+        <p class="text-[10px] text-gray-600 uppercase tracking-widest mb-10">Nível Cinema Profissional</p>
+        
+        <ul class="space-y-6 text-sm text-gray-400 font-light mb-12 border-t border-white/5 pt-10">
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Direção de Cena & Roteiro</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Cobertura com Multicâmeras</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Captação de Áudio Externo Profissional</li>
+          <li class="flex items-center gap-3"><span class="w-1 h-1 bg-[#c5a47e] rounded-full"></span> Mini-Doc ou Filme Institucional</li>
+        </ul>
+
+        <a href="#contato" class="block text-center text-[10px] uppercase tracking-[0.3em] font-bold border border-white/10 py-5 group-hover:bg-white group-hover:text-black transition-all duration-500">
+          Consultar Projetos
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="processo" class="py-40 bg-[#fdfdfd] text-[#1a1a1a] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-32 gap-10">
+      <div class="fade-up">
+        <p class="uppercase text-[10px] tracking-[0.6em] text-[#c5a47e] mb-6 font-bold">Lado a Lado</p>
+        <h3 class="serif text-7xl md:text-8xl leading-[0.9] tracking-tighter italic">
+          Como vamos <br><span class="not-italic opacity-100">Criar Juntos.</span>
+        </h3>
+      </div>
+      <p class="max-w-xs text-gray-400 text-sm leading-relaxed font-light tracking-wide border-l border-[#c5a47e] pl-6 fade-up">
+        Você não é apenas um espectador. No estúdio ZELUS, sua essência dita o ritmo de cada cena que decidimos filmar.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-16 relative">
+      <div class="hidden lg:block absolute top-12 left-0 w-full h-px bg-black/5 z-0"></div>
+
+      <div class="relative z-10 fade-up group">
+        <div class="serif text-5xl text-black/10 mb-8 transition-all duration-700 group-hover:text-[#c5a47e] group-hover:-translate-y-2">01</div>
+        <h4 class="serif text-2xl mb-4 italic">Sintonia</h4>
+        <p class="text-gray-500 text-sm leading-7 font-light">
+          Tomamos um café e ouvimos você. Queremos entender não apenas o evento, mas o que faz seu coração vibrar.
+        </p>
+      </div>
+
+      <div class="relative z-10 fade-up group" style="animation-delay: 0.1s;">
+        <div class="serif text-5xl text-black/10 mb-8 transition-all duration-700 group-hover:text-[#c5a47e] group-hover:-translate-y-2">02</div>
+        <h4 class="serif text-2xl mb-4 italic">O Roteiro Vivo</h4>
+        <p class="text-gray-500 text-sm leading-7 font-light">
+          Desenhamos o conceito visual. Aqui, suas ideias ganham forma técnica e nossa logística se adapta ao seu tempo.
+        </p>
+      </div>
+
+      <div class="relative z-10 fade-up group" style="animation-delay: 0.2s;">
+        <div class="serif text-5xl text-black/10 mb-8 transition-all duration-700 group-hover:text-[#c5a47e] group-hover:-translate-y-2">03</div>
+        <h4 class="serif text-2xl mb-4 italic">A Vivência</h4>
+        <p class="text-gray-500 text-sm leading-7 font-light">
+          No dia, somos presença discreta. Você vive o momento intensamente enquanto nós capturamos a magia que acontece.
+        </p>
+      </div>
+
+      <div class="relative z-10 fade-up group" style="animation-delay: 0.3s;">
+        <div class="serif text-5xl text-black/10 mb-8 transition-all duration-700 group-hover:text-[#c5a47e] group-hover:-translate-y-2">04</div>
+        <h4 class="serif text-2xl mb-4 italic">Nossa Memória</h4>
+        <p class="text-gray-500 text-sm leading-7 font-light">
+          Polimos cada frame com carinho. Você recebe um filme que tem o seu DNA em cada detalhe de edição.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-40 bg-white text-[#1a1a1a] border-t border-black/5">
+  <div class="max-w-4xl mx-auto px-8">
+
+    <div class="text-center mb-24 fade-up">
+      <p class="uppercase text-[9px] tracking-[0.5em] text-gray-400 mb-6">Transparência</p>
+      <h3 class="serif text-6xl md:text-7xl italic leading-none">Papo Aberto</h3>
+    </div>
+
+    <div class="divide-y divide-black/5 border-t border-b border-black/5">
+
+      <div class="py-8 fade-up group">
+        <button onclick="faqToggle(this)" class="w-full flex justify-between items-center text-left focus:outline-none">
+          <span class="serif text-2xl italic tracking-wide group-hover:text-[#c5a47e] transition-colors">Vocês viajam com a gente?</span>
+          <div class="relative w-4 h-4 flex items-center justify-center">
+            <span class="absolute w-full h-[1px] bg-black"></span>
+            <span class="absolute h-full w-[1px] bg-black transition-transform duration-500 faq-plus"></span>
+          </div>
+        </button>
+        <div class="faq-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+          <p class="py-6 text-gray-500 font-light leading-relaxed tracking-wide">
+            Com certeza! Adoramos desbravar novos lugares. Seja onde for o seu sonho, nós arrumamos as mochilas e vamos registrar essa jornada com você.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-8 fade-up group">
+        <button onclick="faqToggle(this)" class="w-full flex justify-between items-center text-left focus:outline-none">
+          <span class="serif text-2xl italic tracking-wide group-hover:text-[#c5a47e] transition-colors">E se eu ficar tímido(a) na frente da câmera?</span>
+          <div class="relative w-4 h-4 flex items-center justify-center">
+            <span class="absolute w-full h-[1px] bg-black"></span>
+            <span class="absolute h-full w-[1px] bg-black transition-transform duration-500 faq-plus"></span>
+          </div>
+        </button>
+        <div class="faq-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+          <p class="py-6 text-gray-500 font-light leading-relaxed tracking-wide">
+            É super normal! Nosso estilo é muito discreto e leve. A ideia é que você nem perceba que estamos lá, focando em viver o dia enquanto nós cuidamos do registro de forma natural.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-8 fade-up group">
+        <button onclick="faqToggle(this)" class="w-full flex justify-between items-center text-left focus:outline-none">
+          <span class="serif text-2xl italic tracking-wide group-hover:text-[#c5a47e] transition-colors">Em quanto tempo vejo o resultado?</span>
+          <div class="relative w-4 h-4 flex items-center justify-center">
+            <span class="absolute w-full h-[1px] bg-black"></span>
+            <span class="absolute h-full w-[1px] bg-black transition-transform duration-500 faq-plus"></span>
+          </div>
+        </button>
+        <div class="faq-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+          <p class="py-6 text-gray-500 font-light leading-relaxed tracking-wide">
+            Sabemos que a ansiedade é grande! Conteúdos para redes sociais chegam voando (até 48h). Já o seu filme completo, por exigir um carinho especial na edição, leva de 15 a 30 dias.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-8 fade-up group">
+        <button onclick="faqToggle(this)" class="w-full flex justify-between items-center text-left focus:outline-none">
+          <span class="serif text-2xl italic tracking-wide group-hover:text-[#c5a47e] transition-colors">Podemos sugerir músicas que amamos?</span>
+          <div class="relative w-4 h-4 flex items-center justify-center">
+            <span class="absolute w-full h-[1px] bg-black"></span>
+            <span class="absolute h-full w-[1px] bg-black transition-transform duration-500 faq-plus"></span>
+          </div>
+        </button>
+        <div class="faq-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+          <p class="py-6 text-gray-500 font-light leading-relaxed tracking-wide">
+            Deve! A trilha sonora é a alma do filme. Nós ajudamos na curadoria técnica para combinar com as cenas, mas a palavra final sobre o "sentimento" da música é sempre sua.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * Função para controlar o Accordion do FAQ
+   * Abre a resposta e rotaciona o ícone de '+' para se tornar um '-' (ou apenas girar)
+   */
+  function faqToggle(btn) {
+    const content = btn.nextElementSibling;
+    const plusIcon = btn.querySelector('.faq-plus');
+    
+    // Fecha todos os outros itens abertos (opcional, para um visual mais limpo)
+    document.querySelectorAll('.faq-content').forEach(el => {
+      if (el !== content) {
+        el.style.maxHeight = "0px";
+        const icon = el.previousElementSibling.querySelector('.faq-plus');
+        if(icon) icon.style.transform = "rotate(0deg)";
+      }
+    });
+
+    // Toggle do item atual
+    if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+      content.style.maxHeight = "0px";
+      plusIcon.style.transform = "rotate(0deg)";
+    } else {
+      content.style.maxHeight = content.scrollHeight + "px";
+      plusIcon.style.transform = "rotate(90deg)";
+    }
+  }
+
+  /**
+   * Intersection Observer para as animações de Fade-Up
+   * Faz os elementos surgirem suavemente conforme o scroll
+   */
+  const observerOptions = {
+    threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+    // Adicione esta classe via CSS se não tiver:
+    // .fade-up { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+    // .fade-up.visible { opacity: 1; transform: translateY(0); }
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  /* Adicione estes estilos ao seu bloco de CSS global */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+<section id="sobre" class="py-40 bg-[#0a0a0a] text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-24 items-center">
+
+    <div class="fade-up relative">
+      <span class="serif absolute -top-20 -left-10 text-[15rem] text-white/[0.03] pointer-events-none select-none">Z</span>
+      
+      <div class="relative z-10">
+        <p class="uppercase text-[10px] tracking-[0.6em] text-[#c5a47e] mb-8 font-bold">Nossa Essência</p>
+        <h3 class="serif text-7xl md:text-8xl leading-[0.9] tracking-tighter mb-10">
+          Onde a técnica <br><span class="italic text-white/80">encontra a alma.</span>
+        </h3>
+        
+        <div class="space-y-8">
+          <p class="text-gray-300 leading-relaxed text-xl font-light italic border-l-2 border-[#c5a47e] pl-8">
+            "Não capturamos apenas luz e movimento; nós preservamos o peso de um olhar e a força de um silêncio."
+          </p>
+          
+          <p class="text-gray-400 leading-8 text-base font-light tracking-wide">
+            A ZELUS nasceu da vontade de romper com o comum. Enquanto muitos buscam apenas o registro, nós buscamos a **relevância**. Nossa história é escrita através da sua: somos apaixonados por traduzir momentos complexos em frames que respiram sofisticação.
+          </p>
+
+          <p class="text-gray-400 leading-8 text-base font-light tracking-wide">
+            Seja um projeto autoral ou a cobertura de um grande marco, nossa missão é única: garantir que, ao dar o play, você não apenas veja o que aconteceu, mas <span class="text-white font-medium italic">sinta tudo novamente.</span>
+          </p>
+        </div>
+
+        <div class="mt-12 flex items-center gap-6">
+            <div class="w-12 h-px bg-white/20"></div>
+            <p class="serif italic text-lg opacity-60">ZELUS Moments — Estúdio Autoral</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up relative group" style="animation-delay: 0.3s;">
+      <div class="absolute -inset-4 border border-[#c5a47e]/20 translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-1000"></div>
+      
+      <div class="relative overflow-hidden rounded-sm h-[750px] shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80"
+          class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 filter grayscale hover:grayscale-0 contrast-125">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
+        
+        <div class="absolute bottom-10 left-10">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-white/40">Est. MMXXIV</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contato" class="relative py-48 bg-[#0a0a0a] text-white overflow-hidden">
+
+  <div class="absolute inset-0 opacity-40">
+    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80"
+      class="w-full h-full object-cover grayscale">
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-8 text-center">
+
+    <div class="inline-block mb-10 fade-up">
+        <span class="px-6 py-2 border border-[#c5a47e]/30 text-[#c5a47e] text-[9px] uppercase tracking-[0.6em] font-bold rounded-full backdrop-blur-sm">
+            Disponível para novos projetos
+        </span>
+    </div>
+
+    <h2 class="serif text-6xl md:text-[8rem] leading-[0.85] mb-12 fade-up tracking-tighter italic">
+      Sua próxima história <br><span class="not-italic opacity-90">começa aqui.</span>
+    </h2>
+
+    <p class="max-w-xl mx-auto text-gray-400 text-lg md:text-xl font-light leading-relaxed mb-16 fade-up">
+      Não deixe seu momento se perder no tempo. Vamos criar juntos uma narrativa que será lembrada para sempre.
+    </p>
+
+    <div class="flex flex-col items-center gap-8 fade-up">
+        <a href="https://wa.me/5561999999999" target="_blank"
+           class="group relative px-16 py-6 bg-white text-black text-[11px] uppercase tracking-[0.4em] font-black overflow-hidden transition-all duration-500 hover:shadow-[0_0_50px_rgba(197,164,126,0.3)]">
+            <span class="relative z-10">Solicitar Orçamento via WhatsApp</span>
+            <div class="absolute inset-0 bg-[#c5a47e] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+        </a>
+        
+        <p class="text-gray-600 text-[10px] uppercase tracking-[0.3em]">Ou se preferir, nos acompanhe:</p>
+    </div>
+
+    <div class="mt-10 flex justify-center gap-12 fade-up">
+      <a href="#" class="text-white/40 hover:text-[#c5a47e] text-[10px] uppercase tracking-[0.4em] transition-all duration-500 border-b border-transparent hover:border-[#c5a47e] pb-1">Instagram</a>
+      <a href="#" class="text-white/40 hover:text-[#c5a47e] text-[10px] uppercase tracking-[0.4em] transition-all duration-500 border-b border-transparent hover:border-[#c5a47e] pb-1">Behance</a>
+      <a href="#" class="text-white/40 hover:text-[#c5a47e] text-[10px] uppercase tracking-[0.4em] transition-all duration-500 border-b border-transparent hover:border-[#c5a47e] pb-1">Vimeo</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="bg-[#050505] text-white border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-10 py-24">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+
+      <div class="lg:col-span-5">
+        <div class="mb-10">
+          <h3 class="serif text-4xl tracking-[0.4em] mb-2">ZELUS</h3>
+          <p class="text-[9px] tracking-[0.6em] text-[#c5a47e] uppercase font-bold">Moments</p>
+        </div>
+        <p class="text-white/40 leading-relaxed max-w-sm text-sm font-light tracking-wide">
+          Eternizando o intangível através de narrativas cinematográficas. <br>
+          Baseado em Brasília, capturando histórias em qualquer lugar do mundo.
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="uppercase tracking-[0.5em] text-[10px] text-white/20 mb-8 font-bold">Navegação</h4>
+        <ul class="space-y-4 text-[11px] uppercase tracking-[0.2em] font-medium">
+          <li><a href="#" class="text-white/60 hover:text-[#c5a47e] transition-colors duration-500">Início</a></li>
+          <li><a href="#portfolio" class="text-white/60 hover:text-[#c5a47e] transition-colors duration-500">Portfólio</a></li>
+          <li><a href="#servicos" class="text-white/60 hover:text-[#c5a47e] transition-colors duration-500">Serviços</a></li>
+          <li><a href="#pacotes" class="text-white/60 hover:text-[#c5a47e] transition-colors duration-500">Investimento</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4 lg:text-right">
+        <h4 class="uppercase tracking-[0.5em] text-[10px] text-white/20 mb-8 font-bold">Conexão</h4>
+        <ul class="space-y-4 text-sm font-light text-white/60">
+          <li class="hover:text-white transition-colors cursor-pointer">contato@zelusmoments.com</li>
+          <li class="hover:text-white transition-colors cursor-pointer">+55 (61) 99999-9999</li>
+          <li class="pt-4 text-white/30 text-[10px] uppercase tracking-[0.4em]">Brasília • Distrito Federal</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="h-px bg-white/5 my-20"></div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="flex items-center gap-4">
+        <p class="text-[9px] uppercase tracking-[0.5em] text-white/20">© 2026 ZELUS MOMENTS</p>
+        <span class="w-1 h-1 bg-[#c5a47e]/40 rounded-full"></span>
+        <p class="text-[9px] uppercase tracking-[0.5em] text-white/20 italic">The Legacy Studio</p>
+      </div>
+
+      <div class="flex gap-10">
+        <a href="#" class="text-[9px] uppercase tracking-[0.4em] text-white/20 hover:text-white transition-all">Privacidade</a>
+        <a href="#" class="text-[9px] uppercase tracking-[0.4em] text-white/20 hover:text-white transition-all">Termos</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ================= MASTER SCRIPT (único — sem duplicatas) ================= -->
+<script>
+
+/* =========================================
+   BUG FIX 1: IntersectionObserver declarado UMA VEZ apenas
+   (antes estava duplicado no topo e aqui no master script)
+========================================= */
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.15 });    
+
+document.querySelectorAll('.fade-up').forEach((el) => {
+  scrollObserver.observe(el);
+});
+
+/* =========================================
+   BUG FIX 4: toggleMenu — usa só classList.toggle('hidden')
+   (antes havia dois sistemas conflitantes: hidden + translate-x-full)
+========================================= */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+}
+
+/* =========================================
+   SMOOTH NAV
+========================================= */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* =========================================
+   BUG FIX 6: Header scroll — usa variável de cor correta
+   (antes forçava bg-black mesmo em seções claras)
+========================================= */
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('mainHeader');
+  if (!header) return;
+  if (window.scrollY > 80) {
+    header.style.background = 'rgba(10,10,10,0.92)';
+    header.style.borderColor = 'rgba(255,255,255,0.08)';
+    header.querySelectorAll('a, h1, p').forEach(el => el.style.color = '');
+  } else {
+    header.style.background = 'rgba(255,255,255,0.75)';
+    header.style.borderColor = '';
+  }
+});
+
+/* =========================================
+   BUG FIX 5: hero-parallax — classe agora existe no HTML
+========================================= */
+window.addEventListener('scroll', () => {
+  const heroImg = document.querySelector('.hero-parallax');
+  if (heroImg) {
+    let y = window.scrollY * 0.25;
+    heroImg.style.transform = `translateY(${y}px) scale(1.05)`;
+  }
+});
+
+/* =========================================
+   PORTFOLIO FILTER
+========================================= */
+function filterItems(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(item => {
+    item.classList.remove('bg-black', 'text-white', 'border-black');
+    item.classList.add('border-gray-300');
+  });
+
+  btn.classList.add('bg-black', 'text-white', 'border-black');
+  btn.classList.remove('border-gray-300');
+
+  document.querySelectorAll('.portfolio-item').forEach(card => {
+    if (category === 'all' || card.classList.contains(category)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* =========================================
+   BUG FIX 3: FAQ Accordion — funciona porque .faq-content
+   agora tem max-height:0 e overflow:hidden definidos no CSS
+========================================= */
+function faqToggle(button) {
+  const content = button.parentElement.querySelector('.faq-content');
+  const icon = button.querySelector('.faq-icon');
+  const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+  if (isOpen) {
+    content.style.maxHeight = null;
+    content.style.paddingTop = '0px';
+    if (icon) icon.style.transform = 'rotate(0deg)';
+  } else {
+    content.style.maxHeight = content.scrollHeight + 'px';
+    content.style.paddingTop = '18px';
+    if (icon) icon.style.transform = 'rotate(45deg)';
+  }
+}
+
+/* =========================================
+   BUG FIX 7: Form submit sem reload da página
+========================================= */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('formName').value.trim();
+  const email = document.getElementById('formEmail').value.trim();
+  if (!name || !email) return;
+
+  document.getElementById('contactForm').style.opacity = '0.5';
+  document.getElementById('contactForm').style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.remove('hidden');
+  }, 600);
+}
+
+/* =========================================
+   CURSOR GLOW
+========================================= */
+const cursor = document.getElementById('cursor');
+
+const glow = document.createElement('div');
+glow.style.cssText = `
+  position:fixed; width:18px; height:18px; border-radius:50%;
+  pointer-events:none; background:rgba(255,255,255,.12);
+  backdrop-filter:blur(6px); z-index:9998;
+  transform:translate(-50%,-50%); transition: left .05s, top .05s;
+`;
+document.body.appendChild(glow);
+
+window.addEventListener('mousemove', (e) => {
+  if (cursor) {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  }
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+</script>
+
+</body>
+</html>
